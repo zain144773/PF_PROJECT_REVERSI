@@ -22,6 +22,10 @@ void new_board(Game *game) {
     game->board[4][4]='X';
     game->board[3][4]='O';
     game->board[4][3]='O';
+
+
+    game->current_player=1;
+    game->is_over=false;
 }
 
 
@@ -37,18 +41,84 @@ void print_board(const Game *game) {
         }
         cout<<endl;
     }
-
-}
-void play_move() {
-
-
-
-
+    
 }
 
+bool read_int(int &value) {
+    cin>>value;
+    if (cin.fail()) {
+        cin.clear();
+        return false;
+    }
+    return true;
+}
 
+int drop_piece(Game *game, int col, int row) {
+    if (col<0||col>cols-1) {
+        return -1;
+    }
+    char piece;
+    if (game->current_player==1) {
+        piece='X';
+    }
+    else {
+        piece='O';
+    }
+    for (int i=rows-1;i>0;i--) {
+        if (game->board[row][col]=='.') {
+            game->board[row][col]=piece;
+            return i;
+        }
+    }
+    return -1;
+}
+
+void play_move(Game *game) {
+    int row;
+    int col;
+    int a;
+    while (true) {
+        cout<<"Player "<<game->current_player<<" enter column(1-8)";
+        if (!read_int(col)) {
+            cout << "Please enter a valid number."<<endl;
+            continue;
+        }
+        if (col<0||col>cols) {
+            cout<<"Invalid column. Choose between 1 and 8"<<endl;
+            continue;
+        }
+        cout<<"Player "<<game->current_player<<" enter Row(1-8)";
+        if (!read_int(row)) {
+            cout << "Please enter a valid number."<<endl;
+            continue;
+        }
+        if (col<0||row>rows) {
+            cout<<"Invalid row. Choose between 1 and 8"<<endl;
+            continue;
+        }
+        a=drop_piece(game, col - 1, row - 1);
+        if (a==-1) {
+            cout<<"This column is full. Try another column"<<endl;
+            continue;
+        }
+        break;
+    }
+    print_board(game);
+    if (game->current_player == 1)
+    {
+        game->current_player = 2;
+    }
+    else
+    {
+        game->current_player = 1;
+    }
+}
 int main() {
     Game game;
     new_board(&game);
     print_board(&game);
+    while (true){
+
+        play_move(&game);
+    }
 }

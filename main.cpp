@@ -1,7 +1,6 @@
 #include <iostream>
 #include <iomanip>
 using namespace std;
-
 const int rows = 8;
 const int cols = 8;
 struct Game {
@@ -113,12 +112,31 @@ void play_move(Game *game) {
         game->current_player = 1;
     }
 }
-int main() {
+void score(Game *game)
+{
+    game->score_1=0;
+    game->score_2=0;
+    for (int i=0;i<rows;i++) {
+        for (int j=0;j<cols;j++) {
+            if (game->board[i][j]=='X') {
+                game->score_1+=1;
+            }
+            if (game->board[i][j]=='O') {
+                game->score_2+=1;
+            }
+        }
+    }
+    cout<<"Player1 "<<game->score_1<<endl;
+    cout<<"Player2 "<<game->score_2<<endl;
+}
+
+int main()
+{
     Game game;
     new_board(&game);
     print_board(&game);
     while (true){
-
         play_move(&game);
+        score(&game);
     }
 }

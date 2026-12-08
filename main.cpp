@@ -30,11 +30,12 @@ void new_board(Game *game) {
 
 void print_board(const Game *game) {
 
-    for (int i=0;i<cols;i++) {
-        cout<<setw(3)<<i+1;
+    for (int i=0;i<=cols;i++) {
+        cout<<setw(3)<<i;
     }
     cout<<endl;
     for (int i=0;i<rows;i++) {
+        cout<<setw(3)<<i+1;
         for (int j=0;j<cols;j++) {
             cout<<setw(3)<<game->board[i][j];
         }
@@ -47,12 +48,13 @@ bool read_int(int &value) {
     cin>>value;
     if (cin.fail()) {
         cin.clear();
+        cin.ignore();
         return false;
     }
     return true;
 }
 
-int drop_piece(Game *game, int col, int row) {
+int move_piece(Game *game, int col, int row) {
     if (col<0||col>cols-1) {
         return -1;
     }
@@ -95,7 +97,7 @@ void play_move(Game *game) {
             cout<<"Invalid row. Choose between 1 and 8"<<endl;
             continue;
         }
-        a=drop_piece(game, col - 1, row - 1);
+        a=move_piece(game, col - 1, row - 1);
         if (a==-1) {
             cout<<"This column is full. Try another column"<<endl;
             continue;
@@ -129,6 +131,9 @@ void score(Game *game)
     cout<<"Player1 "<<game->score_1<<endl;
     cout<<"Player2 "<<game->score_2<<endl;
 }
+
+
+
 
 int main()
 {

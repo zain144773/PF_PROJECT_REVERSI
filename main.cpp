@@ -131,6 +131,38 @@ void score(Game *game)
     cout<<"Player1 "<<game->score_1<<endl;
     cout<<"Player2 "<<game->score_2<<endl;
 }
+int checkDirection(int r, int c, int dr, int dc, char player,Game *game) {
+    int count = 0;
+    r = r+dr;
+    c = c+dc;
+    while (r>=0&&r<8&&c>=0&&c<8)
+    {
+        if(game->board[r][c] =='.')
+            return 0;
+        if(game->board[r][c] ==player)
+            return count;
+        count++;
+        r = r+dr;
+        c = c+dc;
+    }
+    return 0;
+}
+bool isValid(Game *game, int r, int c, char player) {
+    if (r < 0 || r >= rows || c < 0 || c >= cols)
+        return false;
+    if (game->board[r][c] != '.')
+        return false;
+
+    for (int dr = -1; dr <= 1; dr++)
+        for (int dc = -1; dc <= 1; dc++)
+            if ((dr != 0 || dc != 0) &&
+                checkDirection(r, c, dr, dc, player, game) > 0)
+                return true;
+    return false;
+}
+
+
+
 
 
 

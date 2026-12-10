@@ -10,6 +10,7 @@ struct Game {
     int score_2;
     bool is_over;
 };
+bool isValid(Game *game, int r, int c, char player);
 void new_board(Game *game) {
     int board[rows][cols];
     for (int i=0;i<rows;i++) {
@@ -30,11 +31,12 @@ void new_board(Game *game) {
 
 void print_board(const Game *game) {
 
-    for (int i=0;i<cols;i++) {
-        cout<<setw(3)<<i+1;
+    for (int i=0;i<=cols;i++) {
+        cout<<setw(3)<<i;
     }
     cout<<endl;
     for (int i=0;i<rows;i++) {
+        cout<<setw(3)<<i+1;
         for (int j=0;j<cols;j++) {
             cout<<setw(3)<<game->board[i][j];
         }
@@ -47,15 +49,13 @@ bool read_int(int &value) {
     cin>>value;
     if (cin.fail()) {
         cin.clear();
+        cin.ignore();
         return false;
     }
     return true;
 }
 
-int drop_piece(Game *game, int col, int row) {
-    if (col<0||col>cols-1) {
-        return -1;
-    }
+int move_piece(Game *game, int col, int row) {
     char piece;
     if (game->current_player==1) {
         piece='X';
@@ -63,10 +63,12 @@ int drop_piece(Game *game, int col, int row) {
     else {
         piece='O';
     }
-    for (int i=rows-1;i>0;i--) {
-        if (game->board[row][col]=='.') {
-            game->board[row][col]=piece;
-            return i;
+    if (isValid(game,row,col,piece)) {
+        for (int i=rows-1;i>0;i--) {
+            if (game->board[row][col]=='.') {
+                game->board[row][col]=piece;
+                return i;
+            }
         }
     }
     return -1;
@@ -95,9 +97,9 @@ void play_move(Game *game) {
             cout<<"Invalid row. Choose between 1 and 8"<<endl;
             continue;
         }
-        a=drop_piece(game, col - 1, row - 1);
+        a=move_piece(game, col - 1, row - 1);
         if (a==-1) {
-            cout<<"This column is full. Try another column"<<endl;
+            cout<<"Invalid Row or column"<<endl;
             continue;
         }
         break;
@@ -151,13 +153,18 @@ bool isValid(Game *game, int r, int c, char player) {
     if (game->board[r][c] != '.')
         return false;
 
-    for (int dr = -1; dr <= 1; dr++)
-        for (int dc = -1; dc <= 1; dc++)
+    for (int dr = -1; dr <= 1; dr++) {
+        for (int dc = -1; dc <= 1; dc++) {
             if ((dr != 0 || dc != 0) &&
                 checkDirection(r, c, dr, dc, player, game) > 0)
                 return true;
+        }
+    }
     return false;
 }
+
+
+
 
 
 

@@ -10,6 +10,7 @@ struct Game {
     int score_2;
     bool is_over;
 };
+bool isValid(Game *game, int r, int c, char player);
 void new_board(Game *game) {
     int board[rows][cols];
     for (int i=0;i<rows;i++) {
@@ -55,9 +56,6 @@ bool read_int(int &value) {
 }
 
 int move_piece(Game *game, int col, int row) {
-    if (col<0||col>cols-1) {
-        return -1;
-    }
     char piece;
     if (game->current_player==1) {
         piece='X';
@@ -65,10 +63,12 @@ int move_piece(Game *game, int col, int row) {
     else {
         piece='O';
     }
-    for (int i=rows-1;i>0;i--) {
-        if (game->board[row][col]=='.') {
-            game->board[row][col]=piece;
-            return i;
+    if (isValid(game,row,col,piece)) {
+        for (int i=rows-1;i>0;i--) {
+            if (game->board[row][col]=='.') {
+                game->board[row][col]=piece;
+                return i;
+            }
         }
     }
     return -1;
@@ -99,7 +99,7 @@ void play_move(Game *game) {
         }
         a=move_piece(game, col - 1, row - 1);
         if (a==-1) {
-            cout<<"This column is full. Try another column"<<endl;
+            cout<<"Invalid Row or column"<<endl;
             continue;
         }
         break;
@@ -153,11 +153,13 @@ bool isValid(Game *game, int r, int c, char player) {
     if (game->board[r][c] != '.')
         return false;
 
-    for (int dr = -1; dr <= 1; dr++)
-        for (int dc = -1; dc <= 1; dc++)
+    for (int dr = -1; dr <= 1; dr++) {
+        for (int dc = -1; dc <= 1; dc++) {
             if ((dr != 0 || dc != 0) &&
                 checkDirection(r, c, dr, dc, player, game) > 0)
                 return true;
+        }
+    }
     return false;
 }
 

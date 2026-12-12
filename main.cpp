@@ -43,7 +43,7 @@ void print_board(const Game *game) {
         }
         cout<<endl;
     }
-    
+
 }
 
 bool read_int(int &value) {
@@ -77,11 +77,13 @@ int move_piece(Game *game, int col, int row) {
                 int count =checkDirection(row, col, dr, dc, piece, game);
                 int r = row+dr;
                 int c = col+dc;
-                for (int i=0;i<count;i++)
-                {
-                    game->board[r][c]=piece;
-                    r=r+dr;
-                    c=c+dc;
+                if (count>0) {
+                    for (int i=0;i<count;i++)
+                    {
+                        game->board[r][c]=piece;
+                        r=r+dr;
+                        c=c+dc;
+                    }
                 }
             }
         }
@@ -107,7 +109,12 @@ void play_move(Game *game) {
     int col;
     int a;
     while (true) {
-        cout<<"Player "<<game->current_player<<" enter column(1-8)";
+        if (game->current_player==1) {
+            cout<<"Player X enter column(1-8)";
+        }
+        else {
+            cout<<"Player O enter column(1-8)";
+        }
         if (!read_int(col)) {
             cout << "Please enter a valid number."<<endl;
             continue;
@@ -116,7 +123,12 @@ void play_move(Game *game) {
             cout<<"Invalid column. Choose between 1 and 8"<<endl;
             continue;
         }
-        cout<<"Player "<<game->current_player<<" enter Row(1-8)";
+        if (game->current_player==1) {
+            cout<<"Player X enter row(1-8)";
+        }
+        else {
+            cout<<"Player O enter row(1-8)";
+        }
         if (!read_int(row)) {
             cout << "Please enter a valid number."<<endl;
             continue;
@@ -178,9 +190,9 @@ bool isValid(Game *game, int r, int c, char player) {
 
     for (int dr = -1; dr <= 1; dr++) {
         for (int dc = -1; dc <= 1; dc++) {
-            if ((dr != 0 || dc != 0) &&
-                checkDirection(r, c, dr, dc, player, game) > 0)
+            if ((dr != 0 || dc != 0) &&checkDirection(r, c, dr, dc, player, game) > 0) {
                 return true;
+            }
         }
     }
     return false;
@@ -198,6 +210,36 @@ bool hasValidMove(Game *game, char player) {
 
 
 
+bool checkTurn(Game *game)
+{
+    char player;
+
+    if (game->current_player == 1)
+        player = 'X';
+    else
+        player = 'O';
+
+    if (!hasValidMove(game, player))
+    {
+        cout << "Player " << game->current_player
+             << " has no valid move. Turn skipped!" << endl;
+
+        turnshift(game);
+
+        if (game->current_player == 1)
+            player = 'X';
+        else
+            player = 'O';
+
+        if (!hasValidMove(game, player)) {
+            game->is_over=true;
+            cout << "Both players have no valid moves!" << endl;
+            return false;
+        }
+    }
+
+    return true;
+}
 
 
 
@@ -208,6 +250,9 @@ int main()
     new_board(&game);
     print_board(&game);
     while (true){
+        if (!checkTurn(&game)) {
+            break;
+        }
         play_move(&game);
         score(&game);
     }

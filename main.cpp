@@ -163,8 +163,8 @@ void score(Game *game)
             }
         }
     }
-    cout<<"Player1 "<<game->score_1<<endl;
-    cout<<"Player2 "<<game->score_2<<endl;
+    cout<<"PlayerX "<<game->score_1<<endl;
+    cout<<"PlayerO "<<game->score_2<<endl;
 }
 int checkDirection(int r, int c, int dr, int dc, char player,Game *game) {
     int count = 0;
@@ -213,36 +213,6 @@ bool hasValidMove(Game *game, char player) {
 bool checkTurn(Game *game)
 {
     char player;
-<<<<<<< HEAD
-=======
-
-    if (game->current_player == 1)
-        player = 'X';
-    else
-        player = 'O';
-
-    if (!hasValidMove(game, player))
-    {
-        cout << "Player " << game->current_player
-             << " has no valid move. Turn skipped!" << endl;
-
-        turnshift(game);
-
-        if (game->current_player == 1)
-            player = 'X';
-        else
-            player = 'O';
-
-        if (!hasValidMove(game, player)) {
-            game->is_over=true;
-            cout << "Both players have no valid moves!" << endl;
-            return false;
-        }
-    }
-
-    return true;
-}
->>>>>>> b9ff6efc1f44cdd57bc46dc2a1e405eef941849d
 
     if (game->current_player == 1)
         player = 'X';
